@@ -30,5 +30,7 @@ class AppServiceProvider extends ServiceProvider
         // Gate::define('users-create', function (User $user) {
         //     $user->hasRole('users');
         // });
+
+         Gate::define('update-settings', [UserPolicy::class, 'updateSettings']);
     }
 }

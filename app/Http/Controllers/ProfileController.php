@@ -8,17 +8,22 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\View\View;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 class ProfileController extends Controller
 {
-    /**
+    use AuthorizesRequests;
+    /**s
      * Display the user's profile form.
      */
     public function edit(Request $request): View
     {
+        $this->authorize('update-settings', $request->user());
+
         return view('profile.edit', [
             'user' => $request->user(),
         ]);
+
     }
 
     /**

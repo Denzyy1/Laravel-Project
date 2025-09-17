@@ -27,3 +27,8 @@ Route::resource('users', UserController::class);
 
 Route::get('roles', [RoleController::class, 'create'])->name('roles.create');
 Route::post('roles', [RoleController::class, 'store'])->name('roles.store');
+Route::middleware(['auth'])->group(function () {
+    Route::get('/profile/settings', [ProfileController::class, 'edit'])
+        ->name('profile.settings')
+        ->can('update-settings');  
+});

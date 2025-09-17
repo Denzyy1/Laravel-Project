@@ -62,4 +62,10 @@ class UserPolicy
     {
         return false;
     }
+
+    public function updateSettings(User $user): bool
+{
+    
+    return $user->hasPermissionTo('users-update');
+}
 }
