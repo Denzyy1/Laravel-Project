@@ -1,4 +1,4 @@
-<x-admin-layout title="Settings">
+{{-- <x-admin-layout title="Settings">
     <x-slot:content>
         @can('update', $user)
 <div class="card mt-4">
@@ -27,4 +27,4 @@
 
     </x-slot>
 
-</x-admin-layout>
+</x-admin-layout> --}}
