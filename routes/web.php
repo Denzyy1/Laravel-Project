@@ -6,10 +6,16 @@ use App\Http\Controllers\TestController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RoleController;
+use App\Http\Controllers\Admin\PostController as AdminPostController;
+use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
+use App\Models\Post;
 
 Route::get('/', function () {
-    return view('welcome');
-});
+    $posts = \App\Models\Post::with('categories', 'user')->latest()->paginate(10);
+    return view('posts.index', compact('posts'));
+})->name('home');
+
+Route::get('/posts/{post}', [AdminPostController::class, 'show'])->name('posts.show');
 
 Route::get('/dashboard', function () {
     return view('dashboard');
@@ -31,4 +37,12 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/profile/settings', [ProfileController::class, 'edit'])
         ->name('profile.settings')
         ->can('update-settings');  
+});
+
+/*
+| Admin routes
+*/
+Route::prefix('admin')->name('admin.')->middleware(['auth','admin'])->group(function () {
+    Route::resource('posts', AdminPostController::class)->except(['show']);
+    Route::resource('categories', AdminCategoryController::class);
 });
